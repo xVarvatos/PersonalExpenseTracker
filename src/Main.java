@@ -32,6 +32,28 @@ class Main{
         }
         if(choice==5){
             System.out.println("Exiting the Program");
-            } 
+        }
+        Transaction t1 = new Transaction(
+            15000,"Income","Salary","Monthly Salary"
+        );
+        Transaction t2 = new Transaction(
+            500,"Expense","Food","Dinner"
+        );
+        //amount
+        System.out.println(t1.getAmount());
+        t1.setAmount(20000);
+        System.out.println(t1.getAmount());
+        System.out.println(t2.getAmount());
+        // //type
+        // System.out.println(t1.type);
+        // System.out.println(t2.type);
+        // //catergory
+        // System.out.println(t1.category);
+        // System.out.println(t2.category);
+        // //description
+        // System.out.println(t1.description);
+        // System.out.println(t2.description);
+
+
     }
 }
