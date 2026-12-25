@@ -1,29 +1,65 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 class Main{
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        ExpenseTracker tracker = new ExpenseTracker();
         int choice = 0;
         while(choice != 5){
             System.out.println("1. Add Income");
             System.out.println("2. Add Expense");
-            System.out.println("3. View All Tractions");
+            System.out.println("3. View All Transactions");
             System.out.println("4. View Balance");
             System.out.println("5. Exit");
             System.out.print("Enter Your Choice : ");
             choice = sc.nextInt();
             switch(choice){
-                case 1:
+                case 1:{
+                    String type = "Income";
+                    System.out.print("Enter the Amount: ");
+                    double amount = sc.nextDouble();
+                    sc.nextLine();
+                    System.out.print("Enter the Category: ");
+                    String category = sc.nextLine();
+                    System.out.print("Enter the description: ");
+                    String description = sc.nextLine();
+                    Transaction t1 = new Transaction(
+                        amount,
+                        type,
+                        category,
+                        description
+                    );
+                    tracker.addTransaction(t1);
                     System.out.println("Income added");
                     break;
-                case 2:
+                }
+                case 2:{
+                    String type = "Expense";
+                    System.out.print("Enter the Amount: ");
+                    double amount = sc.nextDouble();
+                    sc.nextLine();
+                    System.out.print("Enter the Category: ");
+                    String category = sc.nextLine();
+                    System.out.print("Enter the description: ");
+                    String description = sc.nextLine();
+                    Transaction t1 = new Transaction(
+                        amount,
+                        type,
+                        category,
+                        description
+                    );
+                    tracker.addTransaction(t1);
                     System.out.println("Expense Added");    
                     break;
-                case 3:
+                }
+                case 3:{
                     System.out.println("All tractions");
+                    tracker.viewTransactions();
                     break;
+                }
                 case 4:
-                    System.out.println("Viewing balance");
+                    System.out.println("Your Current Balance : Rs. " + tracker.calculateBalance());
                     break;
                 default:
                     System.out.println("Invalid choice");
@@ -39,21 +75,17 @@ class Main{
         Transaction t2 = new Transaction(
             500,"Expense","Food","Dinner"
         );
-        //amount
-        System.out.println(t1.getAmount());
-        t1.setAmount(20000);
-        System.out.println(t1.getAmount());
-        System.out.println(t2.getAmount());
-        // //type
-        // System.out.println(t1.type);
-        // System.out.println(t2.type);
-        // //catergory
-        // System.out.println(t1.category);
-        // System.out.println(t2.category);
-        // //description
-        // System.out.println(t1.description);
-        // System.out.println(t2.description);
 
+        ArrayList<Transaction> transactions = new ArrayList<>();
+        transactions.add(t1);
+        transactions.add(t2);
+        for(int i =0; i<transactions.size();i++){
+            System.out.print(transactions.get(i).getAmount()+" | ");
+            System.out.print(transactions.get(i).getType()+" | ");
+            System.out.print(transactions.get(i).getCategory()+" | ");
+            System.out.print(transactions.get(i).getDescription());
+            System.out.println();
+        }
 
     }
 }
