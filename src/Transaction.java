@@ -10,7 +10,7 @@ public class Transaction {
         this.description="";
     }
     public Transaction(double amount,String type,String category,String description ){
-        this.amount=amount;
+        this.amount=setAmount(amount);
         this.type=type;
         this.category=category;
         this.description=description;
@@ -18,12 +18,13 @@ public class Transaction {
     public double getAmount(){
         return amount;
     }
-    public void setAmount(double amount){
+    public double setAmount(double amount){
         if(amount > 0){
-            this.amount = amount;
+            return this.amount = amount;
         }else{
             System.out.println("Invalid Amount");
         }
+        return 0.0;
     }
     public String getType(){
         return type;

@@ -16,8 +16,15 @@ class Main{
             switch(choice){
                 case 1:{
                     String type = "Income";
-                    System.out.print("Enter the Amount: ");
-                    double amount = sc.nextDouble();
+                    double amount;
+                    do{
+                        System.out.print("Enter the amount: ");
+                        amount = sc.nextDouble();
+
+                        if(amount<=0){
+                            System.out.println("Amount must be greater than zero!!");
+                        }
+                    }while(amount<=0);
                     sc.nextLine();
                     System.out.print("Enter the Category: ");
                     String category = sc.nextLine();
@@ -35,8 +42,15 @@ class Main{
                 }
                 case 2:{
                     String type = "Expense";
-                    System.out.print("Enter the Amount: ");
-                    double amount = sc.nextDouble();
+                    double amount;
+                    do{
+                        System.out.print("Enter the amount: ");
+                        amount = sc.nextDouble();
+
+                        if(amount<=0){
+                            System.out.println("Amount must be greater than zero!");
+                        }
+                    }while(amount<=0);
                     sc.nextLine();
                     System.out.print("Enter the Category: ");
                     String category = sc.nextLine();
@@ -49,11 +63,11 @@ class Main{
                         description
                     );
                     tracker.addTransaction(t1);
-                    System.out.println("Expense Added");    
+                    System.out.println("Expense added");    
                     break;
                 }
                 case 3:{
-                    System.out.println("All tractions");
+                    System.out.println("All transactions");
                     tracker.viewTransactions();
                     break;
                 }
