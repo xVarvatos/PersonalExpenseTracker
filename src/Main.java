@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.Scanner;
 
 class Main{
@@ -69,23 +68,7 @@ class Main{
         if(choice==5){
             System.out.println("Exiting the Program");
         }
-        Transaction t1 = new Transaction(
-            15000,"Income","Salary","Monthly Salary"
-        );
-        Transaction t2 = new Transaction(
-            500,"Expense","Food","Dinner"
-        );
-
-        ArrayList<Transaction> transactions = new ArrayList<>();
-        transactions.add(t1);
-        transactions.add(t2);
-        for(int i =0; i<transactions.size();i++){
-            System.out.print(transactions.get(i).getAmount()+" | ");
-            System.out.print(transactions.get(i).getType()+" | ");
-            System.out.print(transactions.get(i).getCategory()+" | ");
-            System.out.print(transactions.get(i).getDescription());
-            System.out.println();
-        }
+        sc.close();
 
     }
 }
